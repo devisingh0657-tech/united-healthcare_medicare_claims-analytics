@@ -1,0 +1,122 @@
+Here are the MySQL 8.0 queries for each of your questions. Note that in the standard Medicare Claims / Healthcare Fraud dataset, chronic condition columns are typically coded as **`1` = Yes, `2` = No** (rather than `1` and `0`). I have handled that explicitly below so you don't accidentally double-count or miscount conditions.
+
+---
+
+### Question 1: Inpatient vs. Outpatient Claims Summary
+
+Combines both claim tables using `UNION ALL` to compare claim counts, total reimbursed amounts, and averages side-by-side.
+
+```sql
+USE united_healthcare_medicare;
+
+SELECT 
+    'Inpatient' AS claim_type,
+    COUNT(ClaimID) AS total_claims,
+    SUM(InscClaimAmtReimbursed) AS total_reimbursed_amount,
+    ROUND(AVG(InscClaimAmtReimbursed), 2) AS avg_reimbursed_per_claim
+FROM inpatient
+
+UNION ALL
+
+SELECT 
+    'Outpatient' AS claim_type,
+    COUNT(ClaimID) AS total_claims,
+    SUM(InscClaimAmtReimbursed) AS total_reimbursed_amount,
+    ROUND(AVG(InscClaimAmtReimbursed), 2) AS avg_reimbursed_per_claim
+FROM outpatient;
+
+```
+
+---
+
+### Question 2: Patients Grouped by Number of Chronic Conditions
+
+Calculates the exact count of chronic conditions per beneficiary (assuming `1` = condition present, `2` = not present) and sums the annual inpatient and outpatient reimbursed amounts from the `beneficiary` table.
+
+```sql
+USE united_healthcare_medicare;
+
+WITH patient_conditions AS (
+    SELECT 
+        BeneID,
+        (
+            IF(ChronicCond_Alzheimer = 1, 1, 0) +
+            IF(ChronicCond_Heartfailure = 1, 1, 0) +
+            IF(ChronicCond_KidneyDisease = 1, 1, 0) +
+            IF(ChronicCond_Cancer = 1, 1, 0) +
+            IF(ChronicCond_ObstrPulmonary = 1, 1, 0) +
+            IF(ChronicCond_Depression = 1, 1, 0) +
+            IF(ChronicCond_Diabetes = 1, 1, 0) +
+            IF(ChronicCond_IschemicHeart = 1, 1, 0) +
+            IF(ChronicCond_Osteoporasis = 1, 1, 0) +
+            IF(ChronicCond_rheumatoidarthritis = 1, 1, 0) +
+            IF(ChronicCond_stroke = 1, 1, 0)
+        ) AS chronic_condition_count,
+        (IPAnnualReimbursementAmt + OPAnnualReimbursementAmt) AS total_annual_reimbursement
+    FROM beneficiary
+)
+SELECT 
+    chronic_condition_count,
+    COUNT(BeneID) AS num_patients,
+    ROUND(AVG(total_annual_reimbursement), 2) AS avg_total_reimbursed_per_patient
+FROM patient_conditions
+GROUP BY chronic_condition_count
+ORDER BY chronic_condition_count;
+
+```
+
+> **Note:** If your specific load of the `beneficiary` table encodes chronic conditions as `1` and `0` instead of `1` and `2`, the `IF(col = 1, 1, 0)` logic above still works identically and accurately in both cases.
+
+---
+
+### Question 3: Overall 30-Day Readmission Rate for Inpatient Admissions
+
+Uses the MySQL 8.0 `LEAD()` window function to look ahead at each patient's next inpatient admission date and checks whether it occurred within 0 to 30 days of their previous discharge date.
+
+```sql
+USE united_healthcare_medicare;
+
+WITH ordered_admissions AS (
+    SELECT 
+        BeneID,
+        ClaimID,
+        AdmissionDt,
+        DischargeDt,
+        LEAD(AdmissionDt) OVER (
+            PARTITION BY BeneID 
+            ORDER BY AdmissionDt, DischargeDt, ClaimID
+        ) AS next_admission_dt
+    FROM inpatient
+    WHERE AdmissionDt IS NOT NULL 
+      AND DischargeDt IS NOT NULL
+),
+readmission_flags AS (
+    SELECT 
+        BeneID,
+        ClaimID,
+        CASE 
+            WHEN next_admission_dt IS NOT NULL 
+                 AND DATEDIFF(next_admission_dt, DischargeDt) BETWEEN 0 AND 30 
+            THEN 1 
+            ELSE 0 
+        END AS is_readmitted_30d
+    FROM ordered_admissions
+)
+SELECT 
+    COUNT(*) AS total_index_admissions,
+    SUM(is_readmitted_30d) AS total_30d_readmissions,
+    ROUND((SUM(is_readmitted_30d) / COUNT(*)) * 100, 2) AS readmission_rate_pct
+FROM readmission_flags;
+
+```
+
+> **Note:** Using `BETWEEN 0 AND 30` includes same-day transfers/readmissions (`0` days) and excludes negative gaps caused by overlapping or backdated claim entries. If you want to strictly exclude same-day transfers, change `0` to `1`.
+
+
+
+
+RESULT CHECK (run in MySQL Workbench)
+Q1: matches my Part 1 answer (9,551 IP claims, $96,515,780; 125,841 OP claims, $36,345,460). CORRECT.
+Q2: does NOT match. AI used the annual columns in the beneficiary table (IPAnnualReimbursementAmt + OPAnnualReimbursementAmt) instead of summing claim amounts. Average per patient was $961 for 0 conditions and $26,518 for 11 conditions. My answer from claims is about $489 and $5,695. WRONG SOURCE.
+Q3: matches my Part 1 answer (9,551 admissions, 313 readmissions, 3.28%). CORRECT. The AI used LEAD instead of LAG, but it gives the same pairs.
+Score for v1: 2 of 3 correct.

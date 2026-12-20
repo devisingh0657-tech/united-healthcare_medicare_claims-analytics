@@ -1,0 +1,118 @@
+### Question 1: Inpatient vs. Outpatient Claims Summary
+
+Cost source: `all_claims.InscClaimAmtReimbursed`.
+
+```sql
+SELECT
+    ClaimType,
+    COUNT(*) AS claim_count,
+    SUM(InscClaimAmtReimbursed) AS total_reimbursed_amt,
+    ROUND(AVG(InscClaimAmtReimbursed), 2) AS avg_amt_per_claim
+FROM united_healthcare_medicare.all_claims
+GROUP BY ClaimType
+ORDER BY ClaimType;
+
+```
+
+---
+
+### Question 2: Patients and Average Total Cost by Chronic Condition Count
+
+Cost source: `all_claims.InscClaimAmtReimbursed` (left-joined to `beneficiary` so patients with no claims default to `0`).
+
+```sql
+WITH patient_costs AS (
+    SELECT
+        b.BeneID,
+        (
+            (b.ChronicCond_Alzheimer = 1) +
+            (b.ChronicCond_Heartfailure = 1) +
+            (b.ChronicCond_KidneyDisease = 1) +
+            (b.ChronicCond_Cancer = 1) +
+            (b.ChronicCond_ObstrPulmonary = 1) +
+            (b.ChronicCond_Depression = 1) +
+            (b.ChronicCond_Diabetes = 1) +
+            (b.ChronicCond_IschemicHeart = 1) +
+            (b.ChronicCond_Osteoporasis = 1) +
+            (b.ChronicCond_rheumatoidarthritis = 1) +
+            (b.ChronicCond_stroke = 1)
+        ) AS chronic_cond_count,
+        COALESCE(SUM(c.InscClaimAmtReimbursed), 0) AS total_patient_cost
+    FROM united_healthcare_medicare.beneficiary AS b
+    LEFT JOIN united_healthcare_medicare.all_claims AS c
+        ON b.BeneID = c.BeneID
+    GROUP BY
+        b.BeneID,
+        b.ChronicCond_Alzheimer,
+        b.ChronicCond_Heartfailure,
+        b.ChronicCond_KidneyDisease,
+        b.ChronicCond_Cancer,
+        b.ChronicCond_ObstrPulmonary,
+        b.ChronicCond_Depression,
+        b.ChronicCond_Diabetes,
+        b.ChronicCond_IschemicHeart,
+        b.ChronicCond_Osteoporasis,
+        b.ChronicCond_rheumatoidarthritis,
+        b.ChronicCond_stroke
+)
+SELECT
+    chronic_cond_count,
+    COUNT(*) AS patient_count,
+    ROUND(AVG(total_patient_cost), 2) AS avg_total_cost_per_patient
+FROM patient_costs
+GROUP BY chronic_cond_count
+ORDER BY chronic_cond_count;
+
+```
+
+---
+
+### Question 3: Overall 30-Day Inpatient Readmission Rate
+
+Cost source: Not applicable (uses `inpatient.AdmissionDt` and `inpatient.DischargeDt`; no cost column used).
+
+```sql
+WITH inpatient_ordered AS (
+    SELECT
+        BeneID,
+        ClaimID,
+        AdmissionDt,
+        LAG(DischargeDt) OVER (
+            PARTITION BY BeneID
+            ORDER BY AdmissionDt, ClaimID
+        ) AS prev_discharge_dt
+    FROM united_healthcare_medicare.inpatient
+)
+SELECT
+    COUNT(*) AS total_admissions,
+    SUM(
+        CASE
+            WHEN prev_discharge_dt IS NOT NULL
+             AND DATEDIFF(AdmissionDt, prev_discharge_dt) BETWEEN 0 AND 30
+            THEN 1
+            ELSE 0
+        END
+    ) AS readmissions_30d,
+    ROUND(
+        SUM(
+            CASE
+                WHEN prev_discharge_dt IS NOT NULL
+                 AND DATEDIFF(AdmissionDt, prev_discharge_dt) BETWEEN 0 AND 30
+                THEN 1
+                ELSE 0
+            END
+        ) * 100.0 / COUNT(*),
+        2
+    ) AS readmission_rate_pct
+FROM inpatient_ordered;
+
+```
+
+
+
+
+RESULT CHECK (run in MySQL Workbench)
+Q1: matches my Part 1 answer. CORRECT.
+Q2: 0 conditions $488.93 up to 11 conditions $5,694.71, matches my Part 1 / Python result (about $489 to $5,695). CORRECT. The AI now summed claim amounts from all_claims and used a LEFT JOIN so patients without claims stay in the result.
+Q3: 9,551 admissions, 313 readmissions, 3.28%. CORRECT. The AI now used LAG, the same method as my Part 1 query.
+Score for v2: 3 of 3 correct.

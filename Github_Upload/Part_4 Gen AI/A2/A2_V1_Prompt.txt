@@ -1,0 +1,7 @@
+Translate each of these medical codes into plain English for a non-clinical manager. Give one short line for each code.
+
+ICD-9 diagnosis codes:
+78605, 78650, 486, 4280, V5789, 7802, 78097, 78079, 78900, 49121
+
+MS-DRG codes:
+885, 187, 180, 882, 177, 887, 179, 183, 203, 946

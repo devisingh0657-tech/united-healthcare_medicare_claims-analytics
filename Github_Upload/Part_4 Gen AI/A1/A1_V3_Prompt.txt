@@ -1,0 +1,66 @@
+You are a Medicare claims auditor at a health insurer. Write an audit brief for each of the five providers listed at the end, for a claims audit team.
+
+Flag rules:
+- F1: Outpatient claim billed during the same patient's inpatient stay
+- F2: Overlapping inpatient stays for the same patient
+- F3: Claim with a zero reimbursed amount
+- F4: Provider's average inpatient claim is more than 2x the median of all provider averages
+- F5: At least 20 admissions and a 30-day readmission rate above 2x the overall rate
+- F6: Attending physician bills through 3 or more providers
+Risk score = number of flags (F1 to F3 count if the provider has at least one such claim).
+
+Column meanings: Physicians = distinct attending physicians; IPSharePct = inpatient share of the provider's reimbursed amount; F1_Claims, F2_Claims, F3_Claims = number of claims with that flag; FlaggedAmount = total reimbursed on claims flagged by F1, F2 or F3.
+
+Portfolio benchmarks (all 1,353 providers):
+- Median of provider average inpatient claims: $9,327 (F4 triggers above $18,655)
+- Overall 30-day readmission rate: 3.28% (F5 triggers above 6.55%)
+
+Priority guide: High = risk score 3 or 4; Medium = risk score 2; Low = risk score 0 or 1.
+
+Rules:
+- Use only the numbers given. Do not invent numbers. If something is not in the data, write "not sure".
+- One claim can carry more than one flag, so never add F1_Claims, F2_Claims and F3_Claims together to get a total number of flagged claims.
+- Use "total reimbursed" for the provider's total spend and "amount on flagged claims" for FlaggedAmount. Do not call total spend "exposure".
+- A flag is a reason to review, not proof of wrongdoing. Never call a provider fraudulent.
+- Use exactly the output format shown in the examples.
+
+EXAMPLE 1 (illustrative numbers, not a real provider)
+Input:
+Provider,TotalClaims,Patients,TotalReimbursed,IPAdmissions,Readmissions,ReadmitRatePct,F1_Claims,F2_Claims,F3_Claims,AvgIPClaim,RiskScore,FlagsFound,Physicians,FlaggedAmount
+EXAMPLE-A,420,310,1250000,60,7,11.67,3,2,10,15200,4,F1 F2 F3 F5,34,48000
+Output:
+Provider: EXAMPLE-A
+Priority: High. Risk score 4 and a readmission rate well above the overall 3.28%.
+Flags found:
+- F1: 3 outpatient claims during an inpatient stay
+- F2: 2 claims with overlapping stays
+- F3: 10 zero-amount claims
+- F5: 7 readmissions in 60 admissions (11.67%, above the 6.55% threshold)
+- Amount on flagged claims: $48,000 of $1,250,000 total reimbursed
+Possible innocent explanations:
+- Transfers between units may look like overlapping stays.
+- Zero-amount claims may be denied or corrected claims.
+- A complex patient group can raise readmissions.
+Records an auditor should request:
+- Admission and discharge records for the 2 overlapping stays
+- Itemised bills for the 3 F1 claims
+- Discharge summaries for the 7 readmissions
+
+EXAMPLE 2 (illustrative numbers, not a real provider)
+Input:
+Provider,TotalClaims,Patients,TotalReimbursed,IPAdmissions,Readmissions,ReadmitRatePct,F1_Claims,F2_Claims,F3_Claims,AvgIPClaim,RiskScore,FlagsFound,Physicians,FlaggedAmount
+EXAMPLE-B,90,80,310000,25,0,0.0,0,0,0,8900,0,None,6,0
+Output:
+Provider: EXAMPLE-B
+Priority: Low. Risk score 0 and no flags.
+Flags found: None. Readmission rate 0.0% (0 of 25 admissions); average inpatient claim $8,900, below the $9,327 median.
+Possible innocent explanations: Not applicable. Nothing unusual in the numbers.
+Records an auditor should request: None needed. Keep in routine monitoring.
+
+NOW WRITE BRIEFS FOR THESE FIVE PROVIDERS, in the same order:
+Provider,TotalClaims,Patients,TotalReimbursed,IPAdmissions,Readmissions,ReadmitRatePct,F1_Claims,F2_Claims,F3_Claims,AvgIPClaim,RiskScore,FlagsFound,Physicians,FlaggedAmount
+PRV52569,56,48,233460,30,3,10.0,1,1,4,7633.33,4,F1 F2 F3 F5,27,5080
+PRV53866,859,767,6097440,604,22,3.64,1,7,22,9944.54,3,F1 F2 F3,161,84600
+PRV56460,248,217,1734740,154,11,7.14,0,1,13,11119.48,3,F2 F3 F5,43,6000
+PRV52811,26,24,220000,26,0,0.0,0,0,0,8461.54,0,None,5,0
+PRV53508,22,22,213400,22,0,0.0,0,0,0,9700.0,0,None,3,0

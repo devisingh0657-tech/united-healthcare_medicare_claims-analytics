@@ -1,0 +1,73 @@
+Below are the individual audit briefs for the five providers based on the submitted claims data.
+
+1. PRV52569 — Priority Review (Risk Score: 4)
+Financial & Volume Profile: $233,460 total reimbursed (0.18% spend share) across 56 claims and 48 unique patients (1.17 claims/patient). Average claim amount is $4,168.93, with 30 inpatient (IP) admissions driving 98.09% of total spend at an average IP claim of $7,633.33.
+
+Risk Flags Triggered: F1, F2, F3, F5 (Highest risk score in this cohort).
+
+Key Anomalies:
+
+High Readmission Rate: 3 readmissions out of 30 IP admissions (10.0%), the highest readmission rate in the group.
+
+Flagged Claim Concentration: 6 flagged claims total (F1_Claims: 1, F2_Claims: 1, F3_Claims: 4), representing 10.7% of its total claim volume—notably higher in proportion than the larger providers.
+
+Provider Footprint: 27 attending physicians for 56 claims (~2.07 claims per physician), indicating a dispersed billing pattern relative to low overall volume.
+
+Recommended Audit Action: Conduct a targeted chart and medical necessity review covering the 3 readmissions (to check for premature discharge or inappropriate readmission coding) and all 6 flagged claims (F1, F2, F3), plus verify the underlying trigger for F5. Despite low dollar exposure, the high flag density makes this a strong candidate for pattern validation.
+
+2. PRV53866 — High-Dollar Exposure Review (Risk Score: 3)
+Financial & Volume Profile: $6,097,440 total reimbursed (4.59% spend share) across 859 claims and 767 unique patients (1.12 claims/patient). Average claim amount is $7,098.30, with 604 IP admissions accounting for 98.51% of spend at an average IP claim of $9,944.54.
+
+Risk Flags Triggered: F1, F2, F3.
+
+Key Anomalies:
+
+Material Financial Impact: Accounts for over 71% of the combined spend across these five providers. Even a small error rate translates to substantial improper payments.
+
+Flagged Claim Volume: 30 flagged claims total (F1_Claims: 1, F2_Claims: 7, F3_Claims: 22), representing 3.49% of total claims.
+
+Operational Context: 22 readmissions out of 604 IP admissions (3.64% readmission rate), which is comparatively low, spread across 161 physicians (~5.34 claims per physician).
+
+Recommended Audit Action: Prioritize a statistically valid sample audit (or 100% review of the 30 flagged claims, starting with the 22 F3 claims and 7 F2 claims). Given the $6.1M footprint, prioritize high-dollar IP claims over routine outpatient activity.
+
+3. PRV56460 — Targeted Inpatient & Cost Review (Risk Score: 3)
+Financial & Volume Profile: $1,734,740 total reimbursed (1.31% spend share) across 248 claims and 217 unique patients (1.14 claims/patient). Average claim amount is $6,994.92, with 154 IP admissions representing 98.71% of total spend.
+
+Risk Flags Triggered: F2, F3, F5.
+
+Key Anomalies:
+
+Highest Average IP Cost: Average IP claim is $11,119.48—the highest among all five providers—which warrants scrutiny for upcoding or high-severity DRG assignment.
+
+Elevated Readmission Rate: 11 readmissions out of 154 IP admissions (7.14%), nearly double PRV53866’s rate.
+
+Flagged Claim Volume: 14 flagged claims (F2_Claims: 1, F3_Claims: 13), representing 5.65% of total claims, alongside the F5 flag across 43 physicians (~5.77 claims per physician).
+
+Recommended Audit Action: Focus medical record review on the 13 F3 claims, the 11 readmissions, and the highest-cost IP admissions to assess whether severity levels and length-of-stay billing justify the $11,119+ average reimbursement. Investigate the shared F5 trigger alongside PRV52569.
+
+4. PRV52811 — Low-Priority / Baseline Monitoring (Risk Score: 0)
+Financial & Volume Profile: $220,000 total reimbursed (0.17% spend share) across 26 claims and 24 unique patients (1.08 claims/patient). Average claim amount is $8,461.54, with 100% inpatient spend (26 IP admissions, 0 readmissions) across 5 physicians.
+
+Risk Flags Triggered: None.
+
+Key Observations: Clean risk profile with zero flagged claims (F1–F6 all 0) and 0% readmission rate. The 100% IP share and $8,461.54 average claim are expected for an inpatient-only billing entity at this low volume.
+
+Recommended Audit Action: No immediate audit required. Maintain in passive monitoring; reassess only if claim volume expands or outpatient/inpatient mix shifts unexpectedly.
+
+5. PRV53508 — Low-Priority / Cost Benchmark Check (Risk Score: 0)
+Financial & Volume Profile: $213,400 total reimbursed (0.16% spend share) across 22 claims and 22 unique patients (1.00 claim/patient). Average claim amount is $9,700.00, with 100% inpatient spend (22 IP admissions, 0 readmissions) across 3 physicians.
+
+Risk Flags Triggered: None.
+
+Key Observations: Zero risk flags and no readmissions. However, the average IP claim of $9,700.00 is notably higher than PRV52811 ($8,461.54) and PRV52569 ($7,633.33) for a similarly small, 100% inpatient footprint.
+
+Recommended Audit Action: No full audit required. Retain in passive monitoring; if performing routine random sampling of zero-score providers, spot-check 2–3 high-dollar claims to confirm the $9,700 average aligns with specialty/case-mix expectations.
+
+Portfolio Triage Order
+PRV53866 — Highest dollar exposure ($6.10M; 30 flagged claims).
+
+PRV56460 — Second-largest exposure ($1.73M), highest avg IP claim ($11.1K), and elevated readmissions (7.14%).
+
+PRV52569 — Highest risk score (4), highest readmission rate (10.0%), and highest flag rate (10.7% of claims).
+
+PRV53508 & PRV52811 — No flags triggered; monitor passively.
