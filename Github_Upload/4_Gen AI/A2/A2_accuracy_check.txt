@@ -1,0 +1,42 @@
+A2 ACCURACY CHECK (prompt v1)
+
+ICD-9 CODES
+78605 | Gemini: Shortness of breath | OFFICIAL: Shortness of breath | VERDICT: Sahi
+78650 | Gemini: Chest pain, unspecified cause | OFFICIAL: Chest pain, unspecified | VERDICT: Sahi
+486 | Gemini: Pneumonia, unspecified organism | OFFICIAL: Pneumonia, organism unspecified | VERDICT: Sahi
+4280 | Gemini: Congestive heart failure | OFFICIAL: Congestive heart failure, unspecified | VERDICT: Sahi
+V5789 | Gemini: Inpatient rehabilitation care (physical, occupational, speech therapy) | OFFICIAL: Care involving other specified rehabilitation procedure | VERDICT: Aadha sahi (added "inpatient" and named therapies that have their own codes)
+7802 | Gemini: Fainting or temporary loss of consciousness | OFFICIAL: Syncope and collapse | VERDICT: Sahi
+78097 | Gemini: Altered mental status | OFFICIAL: Altered mental status | VERDICT: Sahi
+78079 | Gemini: General fatigue, weakness, or malaise | OFFICIAL: Other malaise and fatigue | VERDICT: Sahi
+78900 | Gemini: Abdominal pain, unspecified site | OFFICIAL: Abdominal pain, unspecified site | VERDICT: Sahi
+49121 | Gemini: COPD flare-up (obstructive chronic bronchitis) | OFFICIAL: Obstructive chronic bronchitis with (acute) exacerbation | VERDICT: Sahi
+
+MS-DRG CODES
+885 | Gemini: Severe mental health disorders with psychosis | OFFICIAL: Psychoses | VERDICT: Sahi
+187 | Gemini: Pleural effusion, with other complicating health issues | OFFICIAL: Pleural effusion with CC | VERDICT: Sahi
+180 | Gemini: Lung or airway cancer, with major complications | OFFICIAL: Respiratory neoplasms with MCC | VERDICT: Sahi
+882 | Gemini: Non-depressive mental health disorders | OFFICIAL: Neuroses except depressive | VERDICT: Sahi
+177 | Gemini: Lung infections, with major complications | OFFICIAL: Respiratory infections and inflammations with MCC | VERDICT: Sahi
+887 | Gemini: Other unspecified mental disorder diagnoses | OFFICIAL: Other mental disorder diagnoses | VERDICT: Sahi
+179 | Gemini: Lung infections, without complicating health issues | OFFICIAL: Respiratory infections and inflammations without CC/MCC | VERDICT: Sahi
+183 | Gemini: Major chest trauma, with major complications | OFFICIAL: Major chest trauma with MCC | VERDICT: Sahi
+203 | Gemini: Bronchitis or asthma, without complicating health issues | OFFICIAL: Bronchitis and asthma without CC/MCC | VERDICT: Sahi
+946 | Gemini: Inpatient rehabilitation, without complicating health issues | OFFICIAL: Rehabilitation without CC/MCC | VERDICT: Sahi
+
+Sahi: 19 out of 20
+Aadha sahi: 1 (V5789)
+Galat: 0
+Checked using: icd9data.com, CMS MS-DRG definitions manual and other public code lists.
+
+
+
+A2 ACCURACY CHECK (prompt v2)
+
+Result: 19 of 20 answers match the official title exactly. 1 is mostly correct. 0 are wrong.
+Mostly correct: V57.89. The AI wrote "Other specified rehabilitation procedure". The official title is "Care involving other specified rehabilitation procedure". The words "Care involving" were dropped, and the plain-English line ("a stated physical or functional recovery therapy") is vague. The v1 problems (adding "inpatient", naming therapies that have their own codes) did not repeat.
+"Not sure" was never used. All confidence scores were "High", so the confidence column did not separate strong answers from weak ones.
+
+COMPARISON
+v1: 19 correct, 1 partly correct, 0 wrong. Short answers, no official title shown, small extra details added.
+v2: 19 correct, 1 mostly correct, 0 wrong. Official title shown first, severity wording (MCC/CC) stated, no invented details.

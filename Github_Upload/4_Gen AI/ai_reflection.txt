@@ -1,0 +1,13 @@
+AI REFLECTION NOTE
+
+Where AI helped
+I used Gemini to write audit briefs, explain medical codes in plain English and write SQL. It saved a lot of time. In A1 it turned flag counts and benchmarks into short, readable briefs. In A2 it explained 20 codes in minutes. In A3 it wrote working SQL, and two of the three first-version queries (IP vs OP, readmissions) matched my own results straight away.
+
+Where AI got things wrong
+Every task had at least one mistake. In A1 it counted 30 flagged claims for a provider that had 29, said "second-highest" for a provider that was third, used the word "exposure" for total billing and guessed "upcoding" without any evidence. In A2 it added "inpatient" and named therapies for code V57.89 that are not in the official title. In A3 version 1 it calculated cost per patient from the wrong columns, so its averages were 2 to 4.7 times too high. The wrong answers looked as confident and well written as the right ones. I found them only because I checked each number against my SQL and EDA results and each code against an official list. Better prompts helped: giving definitions, benchmarks and examples reduced the errors, but did not remove the need to check.
+
+Why a flagged provider must never be called fraudulent without an audit
+A flag only means that a pattern in the claims data looks unusual. It is not proof of wrongdoing. A provider can be flagged because of a billing system problem, transfers between facilities, data entry errors or a very sick patient group. In my results, a provider can have a high risk score and still have an innocent explanation. Only a human auditor who looks at the medical records and talks to the provider can decide that. Calling someone fraudulent without that audit is unfair and could harm a provider and the patients who depend on them. So in my work, flags are used only to decide where to look first, and AI output is a draft for a human reviewer, not a decision.
+
+Data safety
+Health data is sensitive. I sent only provider-level summaries and aggregated numbers to the AI tool. I did not share patient rows, BeneIDs or dates of birth.

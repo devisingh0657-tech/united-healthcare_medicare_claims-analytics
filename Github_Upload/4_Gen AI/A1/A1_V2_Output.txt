@@ -1,0 +1,57 @@
+To: Claims Audit Team
+
+From: Medicare Claims Audit Unit
+
+Date: December 18, 2026
+
+Subject: Targeted Audit Briefs – Five Medicare Providers (Risk Scores 0–4)
+
+Below are the individual audit briefs based on the portfolio summary data across 1,353 providers (Median Avg IP Claim: $9,327; F4 threshold: >$18,655; Overall 30-day readmission rate: 3.28%; F5 threshold: >6.55% with ≥20 admissions).
+
+
+1. PRV52569 — Priority: High (Risk Score: 4)
+Financial & Volume Profile: 56 total claims across 48 patients | $233,460 total reimbursed (0.18% of portfolio spend) | $4,168.93 avg claim | 30 inpatient admissions (98.09% IP spend share) | 27 distinct attending physicians.
+
+Triggered Flags: F1 (1 claim), F2 (1 claim), F3 (4 claims), F5 (3 readmissions; 10.0% rate vs. 6.55% threshold).
+
+Audit Observations: Despite being a small-volume provider, PRV52569 carries the highest risk score in this cohort. Its 30-day readmission rate is more than 3× the portfolio average (3.28%). The single F1 and F2 overlaps, combined with 4 zero-reimbursed claims (7.1% of total claims), suggest potential billing coordination errors, premature discharges, or duplicate claim submissions. Its average IP claim ($7,633.33) is comfortably below the portfolio median ($9,327), so cost-per-stay inflation is not the primary driver.
+
+Recommended Next Steps: Pull medical records for all 3 readmissions to evaluate discharge appropriateness and clinical necessity. Request itemized billing documentation for the 1 F1 and 1 F2 overlapping claims to verify dates of service and rule out duplicate billing. Review the 4 F3 claims to determine whether they represent denied duplicates, bundling edits, or unpayable submissions.
+
+
+2. PRV53866 — Priority: High (Exposure-Driven) (Risk Score: 3)
+Financial & Volume Profile: 859 total claims across 767 patients | $6,097,440 total reimbursed (4.59% of portfolio spend) | $7,098.30 avg claim | 604 inpatient admissions (98.51% IP spend share) | 161 distinct attending physicians.
+
+Triggered Flags: F1 (1 claim), F2 (7 claims), F3 (22 claims).
+
+Audit Observations: While its risk score is 3, PRV53866 represents the single largest financial exposure in this batch (~$6.1M). Its clinical utilization benchmarks are in line with the portfolio: average IP claim is $9,944.54 (slightly above the $9,327 median, well below the $18,655 F4 threshold) and readmission rate is 3.64% (22 readmissions, near the 3.28% portfolio baseline). However, 7 overlapping inpatient stays (F2) and 22 zero-reimbursed claims (F3) are notable on a high-volume facility and warrant targeted verification to rule out systemic admission/discharge date errors or transfer coding issues.
+
+Recommended Next Steps: Conduct a targeted desk audit on all 7 F2 overlapping inpatient stays and the 1 F1 outpatient overlap to confirm whether these reflect legitimate transfers, clerical date errors, or improper overlapping billing. Spot-check the 22 F3 claims for recurring denial reasons or submission patterns. No immediate broad medical necessity audit is indicated by readmission or cost-per-stay metrics alone.
+
+3. PRV56460 — Priority: Moderate–High (Risk Score: 3)
+Financial & Volume Profile: 248 total claims across 217 patients | $1,734,740 total reimbursed (1.31% of portfolio spend) | $6,994.92 avg claim | 154 inpatient admissions (98.71% IP spend share) | 43 distinct attending physicians.
+
+Triggered Flags: F2 (1 claim), F3 (13 claims), F5 (11 readmissions; 7.14% rate vs. 6.55% threshold).
+
+Audit Observations: PRV56460 combines meaningful financial exposure ($1.73M) with both an elevated average IP claim ($11,119.48, ~19% above the $9,327 portfolio median, though below the F4 trigger) and a 30-day readmission rate 2.2× the portfolio average. Combined with 13 zero-reimbursed claims (5.2% of total claims) and 1 overlapping inpatient stay (F2), this pattern points to potential discharge-planning issues or upcoding/length-of-stay drivers alongside minor billing hygiene defects.
+
+Recommended Next Steps: Pull a sample—or all 11 readmission case files—to assess clinical necessity of the readmissions and verify DRG/severity coding accuracy given the higher-than-median avg IP claim. Resolve the 1 F2 overlapping stay and categorize the 13 F3 zero-paid claims by denial/edit code.
+
+4. PRV52811 — Priority: Low / No Action (Risk Score: 0)
+Financial & Volume Profile: 26 total claims across 24 patients | $220,000 total reimbursed (0.17% of portfolio spend) | $8,461.54 avg claim | 26 inpatient admissions (100.0% IP spend share) | 5 distinct attending physicians.
+
+Triggered Flags: None.
+
+Audit Observations: PRV52811 is a clean, low-volume inpatient-only provider. It shows zero billing overlaps (F1/F2), zero unpaid claims (F3), zero readmissions (0.0%), and an average IP claim ($8,461.54) below the portfolio median ($9,327). All 5 attending physicians meet the exclusivity threshold (no F6 flags).
+
+Recommended Next Steps: No audit action required. Maintain on standard automated claims monitoring.
+
+5. PRV53508 — Priority: Low / No Action (Risk Score: 0)
+Financial & Volume Profile: 22 total claims across 22 patients | $213,400 total reimbursed (0.16% of portfolio spend) | $9,700.00 avg claim | 22 inpatient admissions (100.0% IP spend share) | 3 distinct attending physicians.
+
+Triggered Flags: None.
+
+Audit Observations: PRV53508 is a clean, low-volume inpatient-only provider with a 1:1 claim-to-patient ratio. It has zero overlaps, zero unpaid claims, zero readmissions (0.0%), and no F6 physician-sharing flags. Its average IP claim ($9,700.00) is only 4% above the portfolio median ($9,327) and well below the $18,655 outlier threshold.
+
+Recommended Next Steps: No audit action required. Maintain on standard automated claims monitoring.
+

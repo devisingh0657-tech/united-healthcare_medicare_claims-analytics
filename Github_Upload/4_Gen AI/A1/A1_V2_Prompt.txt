@@ -1,0 +1,25 @@
+You are a Medicare claims auditor at a health insurer. Write an audit brief for each of the five providers below, for a claims audit team.
+
+Flag rules:
+- F1: Outpatient claim billed during the same patient's inpatient stay
+- F2: Overlapping inpatient stays for the same patient
+- F3: Claim with a zero reimbursed amount
+- F4: Provider's average inpatient claim is more than 2x the median of all provider averages
+- F5: At least 20 admissions and a 30-day readmission rate above 2x the overall rate
+- F6: Attending physician bills through 3 or more providers
+Risk score = number of flags (F1 to F3 count if the provider has at least one such claim).
+
+Column meanings: Physicians = distinct attending physicians; IPSharePct = inpatient share of the provider's reimbursed amount; F1_Claims, F2_Claims, F3_Claims = number of claims with that flag.
+
+Portfolio benchmarks (all 1,353 providers):
+- Median of provider average inpatient claims: $9,327 (F4 triggers above $18,655)
+- Overall 30-day readmission rate: 3.28% (F5 triggers above 6.55%)
+- Total providers: 1,353
+
+Provider summary rows:
+Provider,TotalClaims,Patients,TotalReimbursed,AvgClaimAmt,IPAdmissions,Readmissions,F1_Claims,F2_Claims,F3_Claims,AvgIPClaim,SpendSharePct,ReadmitRatePct,F1,F2,F3,F4,F5,F6,RiskScore,FlagsFound,Physicians,IPSharePct
+PRV52569,56,48,233460,4168.93,30,3,1,1,4,7633.33,0.18,10.0,1,1,1,0,1,0,4,F1 F2 F3 F5,27,98.09
+PRV53866,859,767,6097440,7098.3,604,22,1,7,22,9944.54,4.59,3.64,1,1,1,0,0,0,3,F1 F2 F3,161,98.51
+PRV56460,248,217,1734740,6994.92,154,11,0,1,13,11119.48,1.31,7.14,0,1,1,0,1,0,3,F2 F3 F5,43,98.71
+PRV52811,26,24,220000,8461.54,26,0,0,0,0,8461.54,0.17,0.0,0,0,0,0,0,0,0,None,5,100.0
+PRV53508,22,22,213400,9700.0,22,0,0,0,0,9700.0,0.16,0.0,0,0,0,0,0,0,0,None,3,100.0
